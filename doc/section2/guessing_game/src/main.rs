@@ -18,12 +18,13 @@ fn main() {
             .read_line(&mut guess)
             .expect("Failed to read line");
 
+        // shadowing : 타입 바꾸고 싶을 때 사용되는 기능. 여기서는 string인 'guess' 변수를 u32 타입으로 바꿈.
+        // 원래 guess 참조 -> trim 메서드로 처음/끝 공백문자 제거 -> parse 메서드로 타입 바꿔줌
         let guess: u32 = match guess.trim().parse() {
             Ok(num) => num,
             Err(_) => continue,
         };
-        // shadowing : 타입 바꾸고 싶을 때 사용되는 기능.
-        // 원래 guess 참조 -> trim 메서드로 처음/끝 공백문자 제거 -> parse 메서드로 타입 바꿔줌
+
         println!("You guessed: {guess}");
 
         match guess.cmp(&secret_number) {
